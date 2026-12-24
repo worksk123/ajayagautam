@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#24405c">
+<title>Market King GTM</title>
+<meta name="description" content="5 trade lagataar haare to kitna bachega? Risk ka hisaab khud dekhein.">
+<link rel="icon" href="gautam.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#152636;--dk:#24405c;--lt:#d7e0ea;--red:#c9252d;--soft:#4c5f71}
+*{box-sizing:border-box;margin:0}
+body{background:#f5f7fa;color:var(--ink);font:500 16.5px/1.35 "Zilla Slab",Georgia,serif;font-variant-numeric:lining-nums;-webkit-tap-highlight-color:transparent}
+main{max-width:460px;margin:auto;min-height:100svh;display:flex;flex-direction:column;background:#fff}
+/* header is a corner of a chessboard */
+.board{position:relative;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;aspect-ratio:2/1}
+.board>*{min-width:0;display:grid;place-items:center}
+.me{position:absolute;inset:0 auto 0 0;width:50%;height:100%;object-fit:cover}
+.nm{grid-area:1/3/2/5;background:var(--dk);color:#fff;font-size:clamp(23px,6.900vw,31px);font-weight:700;line-height:.98;padding:0 14px;justify-items:start}
+.kg{grid-area:2/3;min-height:0;background:var(--red)}.kg svg{position:absolute;height:35%;animation:step .7s .3s both cubic-bezier(.2,1.3,.4,1)}@keyframes step{from{transform:translateX(100%);opacity:0}}
+.lg{grid-area:2/4;min-height:0;background:var(--lt)}.lg img{width:78%;height:auto;border-radius:7px}
+.txt{padding:15px 18px 0}
+h1{font-size:clamp(32px,9.600vw,43px);line-height:.98;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+#join{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:62px;margin-top:14px;border:0;border-radius:8px;background:var(--red);color:#fff;font:700 21px/1.1 "Zilla Slab",serif;cursor:pointer;box-shadow:0 5px 0 #84141a;animation:press 2.4s infinite}
+#join svg{width:25px;flex:none}#join:active{transform:translateY(4px);box-shadow:0 1px 0 #84141a}
+@keyframes press{0%,72%,100%{transform:none;box-shadow:0 5px 0 #84141a}82%{transform:translateY(4px);box-shadow:0 1px 0 #84141a}}
+#msg{text-align:center;font-size:15px}#msg:not(:empty){margin-top:9px}
+.sim{padding:20px 18px 12px}
+.sim>p:first-child{font-weight:600}
+.risk{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:7px 0 12px}
+.risk label{position:relative;display:grid;place-items:center;min-height:46px;font-weight:700;font-size:19px;cursor:pointer}
+.risk label+label{border-left:2px solid var(--ink)}
+.risk input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.risk label:has(:checked){background:var(--ink);color:#fff}.risk label:has(:focus-visible){outline:3px solid var(--red);outline-offset:-5px}
+.sq{display:grid;grid-template-columns:repeat(5,1fr)}
+.sq div{position:relative;aspect-ratio:1/1.12;overflow:hidden;background:var(--lt);display:flex;flex-direction:column;justify-content:space-between;padding:5px 6px}
+.sq div:nth-child(even){background:#b9c8d7}
+.sq i{position:absolute;inset:0;background:var(--dk);transform-origin:bottom;transition:transform .45s cubic-bezier(.3,.8,.4,1)}
+.sq span,.sq b{position:relative;font-size:13px;font-weight:600;background:#fff;color:var(--ink);border-radius:4px;padding:1px 4px;align-self:flex-start;font-variant-numeric:lining-nums}
+.sq b{font-size:14px;font-weight:700}
+.out{display:flex;gap:12px;align-items:baseline;margin-top:11px;min-height:46px}
+.out b{font-size:32px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums;white-space:nowrap}
+.out p{line-height:1.25}
+footer{margin-top:auto;padding:6px 18px calc(12px + env(safe-area-inset-bottom));font-size:13px;line-height:1.35;color:var(--soft);text-align:center}
+.srs{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:9px;min-height:40px;padding:0 16px;border-radius:99px;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;overflow:hidden;isolation:isolate}
+.srs::before{content:"";position:absolute;z-index:-2;width:260px;height:260px;left:calc(50% - 130px);top:calc(50% - 130px);background:conic-gradient(var(--lt) 0 62%,var(--red) 82%,var(--dk) 92%,var(--lt));animation:spin 2.6s linear infinite}
+.srs::after{content:"";position:absolute;z-index:-1;inset:2px;border-radius:99px;background:#fff}
+.srs svg{width:17px;transition:transform .2s}.srs:hover svg{transform:translate(2px,-2px)}@keyframes spin{to{transform:rotate(1turn)}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-height:700px){.board{aspect-ratio:2.5/1}.txt{padding-top:10px}h1{font-size:30px}#join{min-height:56px;margin-top:10px}.sim{padding:14px 18px 6px}.risk{margin:5px 0 8px}.risk label{min-height:40px}.sq div{aspect-ratio:1/.92}.out{margin-top:8px}.out b{font-size:28px}footer{font-size:12.5px}.srs{margin-top:5px;min-height:36px}}
+@media(min-height:850px){.sq div{aspect-ratio:1/1.7}.sim{padding-top:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="board"><img class="me" src="gautam.webp" width="380" height="380" alt="Gautam Jha"><p class="nm">Market King GTM</p><div class="kg"><svg viewBox="0 0 48 56" aria-hidden="true"><path d="M24 3v11M18.500 7.500h11" stroke="#fff" stroke-width="3.600" stroke-linecap="round"/><path d="M24 14c-4.500 0-6.500 3.500-6.500 6.500 0 1.500.5 3 1 4C15 21.500 6 21 6 28.500c0 5 5 8 8 11.500h20c3-3.500 8-6.500 8-11.500 0-7.500-9-7-12.500-4 .5-1 1-2.500 1-4 0-3-2-6.500-6.500-6.500z" fill="#fff"/><rect x="13" y="42.500" width="22" height="4" rx="1" fill="#fff"/><rect x="10" y="49" width="28" height="5" rx="1.500" fill="#fff"/></svg></div><div class="lg"><img src="logo.webp" width="100" height="60" alt="Stock Learners"></div></header>
+<section class="txt"><h1>5 trade lagataar haare, to kitna bachega?</h1>
+<button id="join"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.900 3.600 18.700 19.700c-.2 1.100-.9 1.400-1.800.9l-4.900-3.600-2.400 2.300c-.3.300-.5.500-1 .5l.4-5L18 6.600c.4-.4-.1-.6-.6-.2L6.200 13.400l-4.800-1.500c-1-.3-1-1 .2-1.500L20.400 2.900c.9-.3 1.700.2 1.500.7z"/></svg>Request to Join Channel</button><p id="msg" role="status"></p></section>
+<section class="sim"><p>₹10,000 hain. Har trade mein kitna risk loge?</p>
+<div class="risk" role="radiogroup" aria-label="Har trade ka risk"><label><input type="radio" name="r" value="2">2%</label><label><input type="radio" name="r" value="10">10%</label><label><input type="radio" name="r" value="25">25%</label><label><input type="radio" name="r" value="50">50%</label></div>
+<div class="sq" id="sq" aria-hidden="true"></div>
+<div class="out" aria-live="polite"><b id="amt"></b><p id="why"></p></div></section>
+<footer>Sirf education ke liye. Koi buy/sell tip ya return ki guarantee nahi. Share market mein paisa doobne ka risk hota hai.<br><a class="srs" href="https://t.me/srsagency" target="_blank" rel="noopener">Ads by SRS Agency<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></footer>
+</main>
+<script>
+const PIXEL_ID="1515438473875027", TELEGRAM_LINK="https://t.me/+73DHtLwu7kw4MDE9", EVENT="Subscribe";
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',PIXEL_ID);fbq('track','PageView');
+const $=i=>document.getElementById(i),c=n=>(document.cookie.match('(?:^|; )'+n+'=([^;]*)')||[])[1];
+// capital left after each of 5 straight losses, risking r% of the balance every time
+const W={2:'King bach gaya. Game abhi baaki hai.',10:'Lagbhag 41% capital gaya.',25:'Wapas ₹10,000 par aane ke liye 4 guna se zyada chahiye.',50:'Wapas ₹10,000 par aane ke liye 32 guna chahiye.'};
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN'),sq=$('sq');sq.innerHTML=[1,2,3,4,5].map(n=>`<div><i></i><span>Loss ${n}</span><b></b></div>`).join('');
+let timers=[];function play(r){timers.forEach(clearTimeout);timers=[];[...sq.children].forEach((d,i)=>{const left=(1-r/100)**(i+1);timers.push(setTimeout(()=>{d.children[0].style.transform=`scaleY(${left})`;d.children[2].textContent=inr(1e4*left)},i*130))});$('amt').textContent=inr(1e4*(1-r/100)**5);$('why').textContent=W[r]}
+document.querySelectorAll('[name=r]').forEach(e=>e.onchange=()=>play(+e.value));document.querySelector('[value="25"]').checked=true;play(25);
+// Bot connected: server sends Subscribe on the real join request. Bot not connected yet: Subscribe fires on click.
+const store={get(){try{return localStorage.getItem('v')}catch(e){return null}},set(v){try{localStorage.setItem('v',v)}catch(e){}}};let sent=false;
+$('join').onclick=async()=>{const b=$('join');b.disabled=true;$('msg').textContent='Telegram khul raha hai...';let link=TELEGRAM_LINK,wait=0;
+try{const r=await fetch('/api/link',{method:'POST',signal:AbortSignal.timeout(4000),headers:{'content-type':'application/json'},body:JSON.stringify({vid:store.get(),fbclid:new URLSearchParams(location.search).get('fbclid'),fbc:c('_fbc'),fbp:c('_fbp')})});const d=await r.json();if(d.link)link=d.link;if(d.vid)store.set(d.vid);if(d.error==='setup'&&!sent){fbq('track',EVENT);sent=true;wait=350}}catch(e){}
+setTimeout(()=>{location.href=link},wait);setTimeout(()=>{b.disabled=false;$('msg').textContent=''},2000)};
+</script>
+</body></html>
